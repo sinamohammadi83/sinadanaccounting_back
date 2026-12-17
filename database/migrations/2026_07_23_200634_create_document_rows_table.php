@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->foreignId('account_id')->constrained();
             $table->foreignId('document_id')->constrained();
+            $table->foreignId('detail_account_id')->constrained('accounts');
             $table->string('account_name');
-            $table->string('account_code',4);
             $table->text('description');
             $table->string('detailed_code',4);
-            $table->unsignedBigInteger('debtor');
-            $table->unsignedBigInteger('creditor');
+            $table->string('direction');
+            $table->unsignedBigInteger('amount');
             $table->timestamps();
         });
     }

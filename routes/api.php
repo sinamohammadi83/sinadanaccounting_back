@@ -4,6 +4,7 @@ use App\Http\Controllers\Branch\AccountController;
 use App\Http\Controllers\Branch\DocumentController;
 use App\Http\Controllers\Branch\FactorController;
 use App\Http\Controllers\Branch\LedgerController;
+use App\Http\Controllers\Branch\PartyTransactionController;
 use App\Http\Controllers\Branch\PersonController;
 use App\Http\Controllers\Branch\ProductController;
 use App\Http\Controllers\Branch\ProfileController;
@@ -41,6 +42,7 @@ Route::post('/backup/admin',[\App\Http\Controllers\Branch\BackupController::clas
 Route::post('/restore/admin',[\App\Http\Controllers\Branch\BackupController::class,'restore']);
 
 Route::prefix('/branch')->middleware(['auth:sanctum'])->group(function (){
+    Route::get('/persons/search',[PersonController::class,'search']);
     Route::resource("persons",PersonController::class);
     Route::get('/products/search',[ProductController::class,'findProduct']);
     Route::resource("products", ProductController::class);
@@ -50,6 +52,7 @@ Route::prefix('/branch')->middleware(['auth:sanctum'])->group(function (){
     Route::resource('staffs',StaffController::class);
     Route::resource('accounts',AccountController::class);
     Route::resource('documents',DocumentController::class);
+    Route::resource('party-transactions',PartyTransactionController::class);
     Route::get('/permissions',[RoleController::class,'get_permissions']);
     Route::get("/storages",[FactorController::class,'getStorages']);
     Route::get("/categories",[ProductController::class,'getCategories']);
@@ -60,6 +63,5 @@ Route::prefix('/branch')->middleware(['auth:sanctum'])->group(function (){
     Route::get('/reports',[\App\Http\Controllers\Branch\ReportController::class,'index']);
     Route::get('/reports/filter',[\App\Http\Controllers\Branch\ReportController::class,'filter']);
     Route::get('/individual-account-activity/{person}',[\App\Http\Controllers\Branch\IndividualAccountActivityController::class,'show']);
-
 
 });

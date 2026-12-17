@@ -31,17 +31,17 @@ class PermissionsSeeder extends Seeder
                 "permission" => "delete-person"
             ],
             [
-                "title" => "مشاهده انبار",
+                "title" => "مشاهده کالا",
                 "permission" => "read-product"
             ],
             [
-                "title" => "ایجاد انبار",
+                "title" => "ایجاد کالا",
                 "permission" => "create-product"
             ],[
-                "title" => "ویرایش انبار",
+                "title" => "ویرایش کالا",
                 "permission" => "edit-product"
             ],[
-                "title" => "حذف انبار",
+                "title" => "حذف کالا",
                 "permission" => "delete-product"
             ],
             [
@@ -87,97 +87,59 @@ class PermissionsSeeder extends Seeder
                 "permission" => "delete-staff"
             ],
             [
+                "title" => "مشاهده سند",
+                "permission" => "read-document"
+            ],
+            [
+                "title" => "ایجاد سند",
+                "permission" => "create-document"
+            ],[
+                "title" => "ویرایش سند",
+                "permission" => "edit-document"
+            ],[
+                "title" => "حذف سند",
+                "permission" => "delete-document"
+            ],
+            [
+                "title" => "مشاهده دریافت و پرداخت",
+                "permission" => "read-ledger"
+            ],
+            [
+                "title" => "ایجاد دریافت و پرداخت",
+                "permission" => "create-ledger"
+            ],[
+                "title" => "ویرایش دریافت و پرداخت",
+                "permission" => "edit-ledger"
+            ],[
+                "title" => "حذف دریافت و پرداخت",
+                "permission" => "delete-ledger"
+            ],
+            [
+                "title" => "مشاهده حساب",
+                "permission" => "read-account"
+            ],
+            [
+                "title" => "ایجاد حساب",
+                "permission" => "create-account"
+            ],[
+                "title" => "ویرایش حساب",
+                "permission" => "edit-account"
+            ],[
+                "title" => "حذف حساب",
+                "permission" => "delete-account"
+            ],
+            [
                 "title" => "مشاهده گزارشات",
                 "permission" => "read-reports"
             ],
             [
-                "title" => "مشاهده شخص",
-                "permission" => "read-person-admin"
+                "title" => "پشتیبان گیری",
+                "permission" => "backup"
             ],
             [
-                "title" => "ایجاد شخص",
-                "permission" => "create-person-admin"
-            ],[
-                "title" => "ویرایش شخص",
-                "permission" => "edit-person-admin"
-            ],[
-                "title" => "حذف شخص",
-                "permission" => "delete-person-admin"
-            ],
-            [
-                "title" => "مشاهده انبار",
-                "permission" => "read-storage-admin"
-            ],
-            [
-                "title" => "ایجاد انبار",
-                "permission" => "create-storage-admin"
-            ],[
-                "title" => "ویرایش انبار",
-                "permission" => "edit-storage-admin"
-            ],[
-                "title" => "حذف انبار",
-                "permission" => "delete-storage-admin"
-            ],
-            [
-                "title" => "مشاهده فاکتور",
-                "permission" => "read-factor-admin"
-            ],
-            [
-                "title" => "ایجاد فاکتور",
-                "permission" => "create-factor-admin"
-            ],[
-                "title" => "ویرایش فاکتور",
-                "permission" => "edit-factor-admin"
-            ],[
-                "title" => "حذف فاکتور",
-                "permission" => "delete-factor-admin"
-            ],
-            [
-                "title" => "مشاهده نقش",
-                "permission" => "read-role-admin"
-            ],
-            [
-                "title" => "ایجاد نقش",
-                "permission" => "create-role-admin"
-            ],[
-                "title" => "ویرایش نقش",
-                "permission" => "edit-role-admin"
-            ],[
-                "title" => "حذف نقش",
-                "permission" => "delete-role-admin"
-            ],
-            [
-                "title" => "مشاهده کارمند",
-                "permission" => "read-staff-admin"
-            ],
-            [
-                "title" => "ایجاد کارمند",
-                "permission" => "create-staff-admin"
-            ],[
-                "title" => "ویرایش کارمند",
-                "permission" => "edit-staff-admin"
-            ],[
-                "title" => "حذف کارمند",
-                "permission" => "delete-staff-admin"
-            ],
-            [
-                "title" => "مشاهده شعبه",
-                "permission" => "read-branch-admin"
-            ],
-            [
-                "title" => "ایجاد شعبه",
-                "permission" => "create-branch-admin"
-            ],[
-                "title" => "ویرایش شعبه",
-                "permission" => "edit-branch-admin"
-            ],[
-                "title" => "حذف شعبه",
-                "permission" => "delete-branch-admin"
-            ],
-            [
-                "title" => "مشاهده گزارشات",
-                "permission" => "read-reports-admin"
-            ],
+                "title" => "بازیابی",
+                "permission" => "restore"
+            ]
         ]);
 
         $branch = Branch::query()->create([

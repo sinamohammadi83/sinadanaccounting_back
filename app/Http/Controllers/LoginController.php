@@ -14,7 +14,6 @@ class LoginController extends Controller
 
     public function store(LoginRequest $request)
     {
-
         $user = User::query()
             ->where("username",$request->get("username"))
             ->firstOrFail();

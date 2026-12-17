@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             PermissionsSeeder::class,
             AdminSeeder::class,
             CategorySeeder::class,
-
+            AccountSeeder::class
         ]);
     }
 }

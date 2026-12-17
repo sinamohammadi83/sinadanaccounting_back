@@ -9,5 +9,9 @@ class Ledger extends Model
 {
     use HasFactory;
 
+    public function person()
+    {
+        return $this->belongsTo(Person::class);
+    }
     protected $guarded = [];
 }

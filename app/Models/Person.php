@@ -15,4 +15,14 @@ class Person extends Model
     {
         return $this->hasMany(Factor::class);
     }
+
+    public function account()
+    {
+        return $this->belongsTo(Account::class);
+    }
+
+    public function lastDateTransaction()
+    {
+        return $this->account->documentRows->last()->created_at->format('Y-m-d');//->orderByDesc('id')->first()->created_at;
+    }
 }

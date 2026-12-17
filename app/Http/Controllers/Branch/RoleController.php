@@ -19,7 +19,8 @@ class RoleController extends Controller
         $this->authorize('read-role');
 
         return response()->json([
-            'roles' => RoleResource::collection(Role::query()->where('branch_id',auth()->user()->staff->branch_id)->get())
+            'roles' => RoleResource::collection(Role::query()
+                ->where('branch_id',auth()->user()->staff->branch_id)->get())
         ])->setStatusCode(200);
     }
 

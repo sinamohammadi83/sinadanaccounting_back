@@ -110,32 +110,32 @@ class ReportController extends Controller
     }
 
     public function filter(Request $request)
-{
+    {
 
-    $staff = auth()->user()->staff;
-    $branch = $staff->branch;
+        $staff = auth()->user()->staff;
+        $branch = $staff->branch;
 
-    $from = $request->from;
-    $to = $request->to;
+        $from = $request->from;
+        $to = $request->to;
 
-    $factors = $branch->factors();
+        $factors = $branch->factors();
 
-    if ($from) {
-        $factors->whereDate('date', '>=', $from);
+        if ($from) {
+            $factors->whereDate('date', '>=', $from);
+        }
+
+        if ($to) {
+            $factors->whereDate('date', '<=', $to);
+        }
+
+        return response()->json([
+            'monthly_sell' => $this->monthlySell(clone $factors),
+            'yearly_sell' => $this->yearlySell(clone $factors),
+            'top_customers' => $this->topCustomers(clone $factors),
+            'popular_products' => $this->popularProducts(clone $factors),
+            'low_products' => $this->lowProducts(),
+        ]);
     }
-
-    if ($to) {
-        $factors->whereDate('date', '<=', $to);
-    }
-
-    return response()->json([
-        'monthly_sell' => $this->monthlySell(clone $factors),
-        'yearly_sell' => $this->yearlySell(clone $factors),
-        'top_customers' => $this->topCustomers(clone $factors),
-        'popular_products' => $this->popularProducts(clone $factors),
-        'low_products' => $this->lowProducts(),
-    ]);
-}
 private function monthlySell($query)
 {
     return $query

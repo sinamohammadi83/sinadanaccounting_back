@@ -39,29 +39,24 @@ class BackupController extends Controller
         ])->setStatusCode(200);
     }
 
-    // پردازش آپلود و بازیابی
     public function restore(Request $request)
     {
-        // 1. اعتبارسنجی فایل
         $request->validate([
-            'backup_file' => 'required|file|max:51200' // حداکثر 50 مگابایت
+            'backup_file' => 'required|file|max:51200'
         ]);
 
         $file = $request->file('backup_file');
         $originalName = $file->getClientOriginalName();
         $tempPath = storage_path('app/temp_restore/');
 
-        // ایجاد پوشه موقت اگر وجود ندارد
         if (!is_dir($tempPath)) {
             mkdir($tempPath, 0777, true);
         }
 
-        // ذخیره فایل در پوشه موقت با نام یکتا
         $tempFile = $tempPath . time() . '_' . basename($originalName);
         move_uploaded_file($file->getPathname(), $tempFile);
 
         try {
-            // 2. اگر فایل zip است، آن را خارج کنید
             $sqlFile = $tempFile;
             if (pathinfo($tempFile, PATHINFO_EXTENSION) === 'zip') {
                 $zip = new ZipArchive();
@@ -70,7 +65,6 @@ class BackupController extends Controller
                     $zip->extractTo($extractPath);
                     $zip->close();
 
-                    // پیدا کردن اولین فایل .sql در زیپ
                     $files = scandir($extractPath);
                     $sqlFile = null;
                     foreach ($files as $f) {
@@ -87,14 +81,12 @@ class BackupController extends Controller
                 }
             }
 
-            // 3. اجرای بازیابی با mysql client
             $database = env('DB_DATABASE');
             $user = env('DB_USERNAME');
             $password = env('DB_PASSWORD');
             $host = env('DB_HOST');
             $port = env('DB_PORT', 3306);
 
-            // دستور restore با SSL غیرفعال
             $command = "mysql --user={$user} --password={$password} --host={$host} --port={$port} --ssl-mode=DISABLED {$database} < \"{$sqlFile}\" 2>&1";
 
             exec($command, $output, $returnCode);
@@ -103,7 +95,6 @@ class BackupController extends Controller
                 throw new \Exception('خطا در بازیابی: ' . implode("\n", $output));
             }
 
-            // 4. همه چیز موفقیت‌آمیز بود
             $success = true;
             $message = 'بازیابی با موفقیت انجام شد.';
 
@@ -112,7 +103,6 @@ class BackupController extends Controller
             $message = $e->getMessage();
         }
 
-        // 5. پاکسازی فایل‌های موقت (حذف فایل‌های آپلود شده و زیپ استخراجی)
         $this->cleanupTempFiles($tempPath, $tempFile, $sqlFile ?? null, $extractPath ?? null);
 
         if ($success) {
@@ -126,31 +116,25 @@ class BackupController extends Controller
         }
     }
 
-    // متد پاکسازی فایل‌های موقت
     private function cleanupTempFiles($tempPath, $uploadedFile, $sqlFile, $extractPath)
     {
-        // حذف فایل آپلود شده
         if (file_exists($uploadedFile)) {
             @unlink($uploadedFile);
         }
 
-        // حذف فایل SQL استخراج شده (اگر از زیپ خارج شده باشد)
         if ($sqlFile && file_exists($sqlFile) && $sqlFile !== $uploadedFile) {
             @unlink($sqlFile);
         }
 
-        // حذف پوشه استخراجی زیپ
         if ($extractPath && is_dir($extractPath)) {
             $this->deleteDirectory($extractPath);
         }
 
-        // پاک کردن پوشه موقت اگر خالی شد
-        if (is_dir($tempPath) && count(scandir($tempPath)) == 2) { // فقط . و ..
+        if (is_dir($tempPath) && count(scandir($tempPath)) == 2) {
             @rmdir($tempPath);
         }
     }
 
-    // متد کمکی برای حذف بازگشتی پوشه
     private function deleteDirectory($dir)
     {
         if (!file_exists($dir)) return true;

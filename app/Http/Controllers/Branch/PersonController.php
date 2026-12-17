@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Branch;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Branch\PersonRequest;
+use App\Http\Resources\Branch\PersonResource;
+use App\Models\Account;
 use App\Models\Person;
 use Illuminate\Http\Request;
 
@@ -36,7 +38,20 @@ class PersonController extends Controller
     {
         $this->authorize('create-person');
 
+        $given_account_person = Account::query()->where('id',4)->first();
+
+        $detail_account_person = Account::query()->where('type','neutral')->latest()->first();
+
+
+        $account = Account::query()->create([
+            'branch_id' => auth()->user()->staff->branch_id,
+            'name' => $request->get('community'),
+            'type' => 'neutral',
+            'code' => $detail_account_person ? $detail_account_person->code . '1' : $given_account_person->code . '001'
+        ]);
+
         $request["branch_id"] = auth()->user()->staff->branch_id;
+        $request["account_id"] = $account->id;
 
         Person::query()->create($request->toArray());
 
@@ -91,5 +106,26 @@ class PersonController extends Controller
         return response()->json([
             'msg' => 'شخص با موفقیت حذف شد'
         ],200);
+    }
+
+    public function search(Request $request){
+
+        $this->authorize('read-person');
+
+        $q = $request->get('q');
+        $request->validate([
+            'q' => ['min:1','max:30','string']
+        ]);
+        $q = addcslashes($q, '%_\\');
+
+        $limit = $request->get('limit') ?? 10;
+        $persons = Person::query()->where('first_name','like',"%$q%")
+            ->orWhere('last_name','like',"%$q%")
+            ->limit($limit)
+            ->get();
+
+        return response()->json([
+            'persons' => new PersonResource($persons)
+        ])->setStatusCode(200);
     }
 }

@@ -20,7 +20,8 @@ class Factor extends Model
             'unit_price',
             'discount',
             'tax',
-            'total_price'
+            'total_price',
+            'storage_id'
         ]);
     }
 

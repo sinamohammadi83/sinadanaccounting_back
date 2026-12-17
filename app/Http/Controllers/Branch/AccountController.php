@@ -34,12 +34,12 @@ class AccountController extends Controller
         Account::query()->create([
             'branch_id' => auth()->user()->staff->branch_id,
             "name" => $request->get('name'),
-            "code" => random_int(1111,9999),
+            "code" => $request->get('code'),
             "type" => $request->get('type'),
         ]);
 
         return response()->json([
-            'msg' => 'حساب با موفیت اضاف شد'
+            'msg' => 'حساب با موفقیت اضاف شد'
         ])->setStatusCode(200);
     }
 
@@ -69,11 +69,12 @@ class AccountController extends Controller
         $account->update([
             'branch_id' => auth()->user()->staff->branch_id,
             "name" => $request->get('name'),
+            "code" => $request->get('code'),
             "type" => $request->get('type'),
         ]);
 
         return response()->json([
-            'msg' => 'حساب با موفیت ویرایش شد'
+            'msg' => 'حساب با موفقیت ویرایش شد'
         ])->setStatusCode(200);
     }
 
@@ -82,10 +83,11 @@ class AccountController extends Controller
      */
     public function destroy(Account $account)
     {
+        $account->person()->delete();
         $account->delete();
 
         return response()->json([
-            'msg' => 'حساب با موفیت حذف شد'
+            'msg' => 'حساب با موفقیت حذف شد'
         ])->setStatusCode(200);
     }
 }

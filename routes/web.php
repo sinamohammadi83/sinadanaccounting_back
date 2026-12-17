@@ -17,16 +17,16 @@ use Illuminate\Support\Facades\Route;
 //    return view('welcome');
 //});
 //
-Route::get('/login', function ()
-{
-    return view("login");
-})->name('login.page');
-Route::post('admin-auth', [\App\Http\Controllers\Admin\AdminAuthenticationController::class, 'login'])->name('AdminAuth.con');
-Route::get('/test', [\App\Http\Controllers\Admin\AdminAuthenticationController::class, 'test']);
-Route::prefix('/admin/')->middleware('auth')->group(function ()
-{
-    Route::get('panel', function ()
-    {
-        return view("admin-panel");
-    });
-});
+//Route::get('/login', function ()
+//{
+//    return view("login");
+//})->name('login.page');
+//Route::post('admin-auth', [\App\Http\Controllers\Admin\AdminAuthenticationController::class, 'login'])->name('AdminAuth.con');
+//Route::get('/test', [\App\Http\Controllers\Admin\AdminAuthenticationController::class, 'test']);
+//Route::prefix('/admin/')->middleware('auth')->group(function ()
+//{
+//    Route::get('panel', function ()
+//    {
+//        return view("admin-panel");
+//    });
+//});

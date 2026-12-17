@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId("province_id")->comment("استان")->constrained();
             $table->foreignId("city_id")->comment("شهر")->constrained();
             $table->foreignId("branch_id")->comment("شعبه")->constrained();
+            $table->foreignId("account_id")->comment("حساب")->constrained();
             $table->string("first_name",15)->comment("نام");
             $table->string("last_name",15)->comment("نام خانوادگی");
             $table->string("community",100)->nullable()->comment("شرکت");

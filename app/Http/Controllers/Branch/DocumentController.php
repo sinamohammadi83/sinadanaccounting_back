@@ -17,7 +17,7 @@ class DocumentController extends Controller
     public function index()
     {
         return response()->json([
-            'documents' => DocumentResource::collection(auth()->user()->staff->branch->documents)
+            'documents' => DocumentResource::collection(auth()->user()->staff->branch->documents->sortByDesc('id'))
         ])->setStatusCode(200);
     }
 
@@ -105,12 +105,12 @@ class DocumentController extends Controller
                 'document_id' => $document->id,
                 'account_id' => $document_row['account_id'],
                 'account_name' => $document_row['account_name'],
-                'account_code' => $document_row['account_code'],
                 'description' => $document_row['description'],
                 'detailed_code' => random_int(1111,9999),
-                'debtor' => $document_row['debtor'],
-                'creditor' => $document_row['creditor'],
+                'amount' => $document_row['amount'],
+                'direction' => 'debtor',
             ]);
+
         }
 
 

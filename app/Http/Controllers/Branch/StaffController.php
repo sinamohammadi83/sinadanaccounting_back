@@ -96,14 +96,6 @@ class StaffController extends Controller
             'address' => $request->get('address'),
         ]);
 
-//        User::query()->create([
-//            'user_id' => $staff->id,
-//            'model' => 'App\Http\Models\Staff',
-//            'role_id' => $request->get('role_id'),
-//            'username' => $staff->national_code,
-//            'password' => Hash::make($staff->mobile)
-//        ]);
-
         return response()->json([
             'msg' => 'کارمند با موفقیت ویرایش شد'
         ])->setStatusCode(200);

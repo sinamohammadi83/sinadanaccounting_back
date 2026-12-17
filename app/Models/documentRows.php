@@ -14,4 +14,9 @@ class documentRows extends Model
     public function account(){
         return $this->belongsTo(Account::class);
     }
+
+    public function detail_account()
+    {
+        return $this->belongsTo(Account::class,'detail_account_id');
+    }
 }

@@ -14,6 +14,7 @@ class FactorResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+
         return [
             'id' => $this->id,
             'staff_id' => $this->staff_id,

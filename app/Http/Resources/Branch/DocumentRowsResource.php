@@ -19,11 +19,12 @@ class DocumentRowsResource extends JsonResource
             'account_id' => $this->account_id,
             'document_id' => $this->document_id,
             'account_name' => $this->account_name,
-            'account_code' => $this->account_code,
+            'account_code' => $this->account->code,
             'description' => $this->description,
             'detailed_code' => $this->detailed_code,
-            'debtor' => $this->debtor,
-            'creditor' => $this->creditor,
+            'direction' => $this->direction,
+            'amount' => $this->amount,
+            'detail_account' => $this->detail_account,
         ];
     }
 }

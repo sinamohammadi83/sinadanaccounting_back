@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('accounts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('branch_id')->constrained();
-            $table->string('name');
+            $table->foreignId('account_id')->nullable()->constrained();
             $table->string('code');
+            $table->string('name');
             $table->string('type');
             $table->timestamps();
         });

@@ -24,7 +24,7 @@ class CreateFactorRequest extends FormRequest
         return [
             'category_id' => ['required','exists:categories,id'],
             'person_id' => ['required','exists:people,id'],
-            'title' => ['required','min:3','max:50'],
+//            'title' => ['required','min:3','max:50'],
             'date' => ['required','date'],
             'due_date' => ['required','date'],
             'paid_price' => ['required','integer'],
